@@ -113,7 +113,15 @@ public class EmployeeSerializer {
    ///////////////////////////////////////////////////////////////////	
    public void delete(){
       // TODO - Write the code for delete()
-      JOptionPane.showMessageDialog(null, "delete() method must be coded!", "NOT IMPLEMENTED", JOptionPane.INFORMATION_MESSAGE);			
+	   try {
+		   Employee employeeToRemove = view();
+		   if(employeeToRemove != null) {
+			   employees.remove(employeeToRemove);
+		   }
+	   }
+	   catch(Exception e) {
+		   JOptionPane.showMessageDialog(null,  "Invalid employee number");
+	   }
    }
 
    ///////////////////////////////////////////////////////////////
@@ -124,8 +132,24 @@ public class EmployeeSerializer {
    ///////////////////////////////////////////////////////////////	
    public void edit(){
       // TODO - Write the code for edit()
-	   Employee employeeToEdit = this.view();
-	   employeeToEdit.read();
+	   try {
+		   String employeeToEditAsString=JOptionPane.showInputDialog("Employee Number:");
+		   int employeeToEdit=Integer.parseInt(employeeToEditAsString);
+		   boolean found = false;
+	   
+		   for(Employee e : employees) {
+			   if (e.getAccountNumber() == employeeToEdit) {
+				   e.read();
+				   found = true;
+			   }
+		   }
+		   if(!found) {
+			   JOptionPane.showMessageDialog(null, "No employee with that number found.");
+		   }
+	   }
+	   catch(Exception e) {
+		   JOptionPane.showMessageDialog(null,  "Invalid employee number");
+	   }
    }
 	
    // This method will serialize the employees ArrayList when called, 

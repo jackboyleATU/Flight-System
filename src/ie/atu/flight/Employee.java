@@ -80,10 +80,11 @@ public class Employee extends Person implements Payable, Serializable{
 		
 			
 	      JTextField txtEmployeeNumber = new JTextField();
-	      txtEmployeeNumber.setText("" + this.getAccountNumber());
+	      txtEmployeeNumber.setText(String.valueOf(this.getAccountNumber()));
 	      
 	      String titles[] = {"Mr", "Ms", "Mrs", "Miss"};
 	      JComboBox title = new JComboBox(titles);
+	      title.setSelectedItem(this.name.getTitle());
 	      
 	      JTextField txtFirstName = new JTextField();
 	      txtFirstName.setText(this.name.getForename());
