@@ -18,7 +18,7 @@ public class Employee extends Person implements Payable, Serializable{
 	//private Date startDate;
 	private double salary;
 	private int accountNumber;
-	public static int nextAccountNumber = 10000;
+	public static int nextAccountNumber = 10000; //make sure the static variable is public so that the serializer can update it on serialization.
 	
 	public Employee() {
 		super();
@@ -37,7 +37,7 @@ public class Employee extends Person implements Payable, Serializable{
 	}
 	
 	public String toString() {
-		return accountNumber + "\t" + name + "\t€" + salary;
+		return "Acc No: " + accountNumber + " | " + name + " | Salary: €" + salary;
 	}
 	
 	public Name getName() {return name;}
@@ -78,7 +78,7 @@ public class Employee extends Person implements Payable, Serializable{
 	
 	public boolean read(){
 		
-			
+			//Create the input box to allocate variables..
 	      JTextField txtEmployeeNumber = new JTextField();
 	      txtEmployeeNumber.setText(String.valueOf(this.getAccountNumber()));
 	      
@@ -87,7 +87,7 @@ public class Employee extends Person implements Payable, Serializable{
 	      title.setSelectedItem(this.name.getTitle());
 	      
 	      JTextField txtFirstName = new JTextField();
-	      txtFirstName.setText(this.name.getForename());
+	      txtFirstName.setText(this.name.getForename()); //Ensure any existing information of the object is in the text box.
 	      JTextField txtSurname = new JTextField();
 	      txtSurname.setText(this.name.getSurname());
 	      JTextField txtPhoneNumber = new JTextField();
@@ -109,6 +109,7 @@ public class Employee extends Person implements Payable, Serializable{
 	      int option = JOptionPane.showConfirmDialog(dialog, message, "Enter book details", JOptionPane.OK_CANCEL_OPTION);
 
 	      if (option == JOptionPane.OK_OPTION){
+	    	  //Ok clicked. Allocate variables.
 	    	  this.accountNumber = Integer.parseInt(txtEmployeeNumber.getText());
 	          this.name = new Name(title.getSelectedItem().toString(), txtFirstName.getText(), txtSurname.getText());
 	          this.phoneNumber = txtPhoneNumber.getText();
@@ -116,7 +117,7 @@ public class Employee extends Person implements Payable, Serializable{
 	          return true;
 	      }   
 	      else
-	         // Cancel clicked
+	         // Cancel clicked. Reset nextAccountNumber.
 	    	 nextAccountNumber -= 1;
 	         return false;
 	   	}

@@ -20,15 +20,13 @@ public class EmployeeSerializer {
       // Construct EmployeeList ArrayList
       employees = new ArrayList<Employee>();
 
-      // TODO Construct employeesFile and physically create the File
       employeesFile = new File(FILENAME);
       try {
 		employeesFile.createNewFile();
       } 
       catch (IOException e) {
-    	// TODO Auto-generated catch block
 		e.printStackTrace();
-		}
+      }
    }	
 
    /////////////////////////////////////////////////////////////
@@ -40,14 +38,16 @@ public class EmployeeSerializer {
    /////////////////////////////////////////////////////////////
    public void add(){ 
       // Create an Employee object
-      Employee employee = new Employee();
+	  try {
+		  Employee employee = new Employee();
  
-      // TODO - Update add() so it checks if Cancel was clicked when reading Employee
-       
-      // Read its details
-      // And add it to the employees ArrayList
-      if(employee.read())
-    	  employees.add(employee);	
+		  if(employee.read())
+			  employees.add(employee);	
+	  	  }
+	  catch(Exception e){
+		  //In case of invalid information inputed into input box, show alert.
+		  JOptionPane.showMessageDialog(null, "Invalid Employee Details", "Alert", JOptionPane.ERROR_MESSAGE);
+	  }
    }
 
    ///////////////////////////////////////////////////////
@@ -84,11 +84,12 @@ public class EmployeeSerializer {
    //         : And returns it, or null if not found             //   
    ////////////////////////////////////////////////////////////////	
    public Employee view(){
-      // TODO - Write the code for view()
 	   try {
+		   //Input employee number
 		   String employeeToViewAsString=JOptionPane.showInputDialog("Employee Number:");
 		   int employeeToView=Integer.parseInt(employeeToViewAsString);
 	   
+		   //Parse through employees to find a match.
 		   for(Employee e : employees) {
 			   if (e.getAccountNumber() == employeeToView) {
 				   JOptionPane.showMessageDialog(null, e);
@@ -96,11 +97,13 @@ public class EmployeeSerializer {
 				   return e;
 			   }
 		   }
-		   JOptionPane.showMessageDialog(null, "There is no employee with that number");
+		   //If employee number doesn't exist, show error.
+		   JOptionPane.showMessageDialog(null, "There is no employee with that number", "Alert", JOptionPane.ERROR_MESSAGE);
 		   return null;
 	   }
 	   catch(Exception e) {
-		   JOptionPane.showMessageDialog(null,  "Invalid employee number");
+		   //If employee number is invalid, show alert.
+		   JOptionPane.showMessageDialog(null,  "Invalid employee number", "Alert", JOptionPane.ERROR_MESSAGE);
 		   return null;
 	   }
    }
@@ -110,17 +113,20 @@ public class EmployeeSerializer {
    // Return Type : void                                            //
    // Parameters : None                                             //
    // Purpose : Deletes the required Employee record from employees //
-   ///////////////////////////////////////////////////////////////////	
+   //////////////////////////////////////////////////////////////////
    public void delete(){
-      // TODO - Write the code for delete()
 	   try {
+		   //Asks user to enter acc no, 
 		   Employee employeeToRemove = view();
 		   if(employeeToRemove != null) {
+			   //Remove employee and show message.
 			   employees.remove(employeeToRemove);
+			   JOptionPane.showMessageDialog(null, "Employee has been removed.");
 		   }
 	   }
 	   catch(Exception e) {
-		   JOptionPane.showMessageDialog(null,  "Invalid employee number");
+		   //If acc no inputed is invalid, show alert.
+		   JOptionPane.showMessageDialog(null,  "Invalid employee number", "Alert", JOptionPane.ERROR_MESSAGE);
 	   }
    }
 
@@ -131,8 +137,8 @@ public class EmployeeSerializer {
    // Purpose : Edits the required Employee record in employees //
    ///////////////////////////////////////////////////////////////	
    public void edit(){
-      // TODO - Write the code for edit()
 	   try {
+		   //Ask for acc no. and find a match.
 		   String employeeToEditAsString=JOptionPane.showInputDialog("Employee Number:");
 		   int employeeToEdit=Integer.parseInt(employeeToEditAsString);
 		   boolean found = false;
@@ -144,18 +150,19 @@ public class EmployeeSerializer {
 			   }
 		   }
 		   if(!found) {
+			   //If no employee found show alert.
 			   JOptionPane.showMessageDialog(null, "No employee with that number found.");
 		   }
 	   }
 	   catch(Exception e) {
-		   JOptionPane.showMessageDialog(null,  "Invalid employee number");
+		   //If invalid number entered show alert.
+		   JOptionPane.showMessageDialog(null,  "Invalid employee number", "Alert", JOptionPane.ERROR_MESSAGE);
 	   }
    }
 	
    // This method will serialize the employees ArrayList when called, 
    // i.e. it will write employees to a file called employees.bin
    public void serializeEmployees(){
-      // TODO - Write the code for serializeEmployees()
 	   ObjectOutputStream os=null;
 	      try {
 	         // Serialize the ArrayList...
@@ -208,11 +215,13 @@ public class EmployeeSerializer {
       int highestEmployeeNumber = 0;
       
       for(Employee e : employees) {
+    	  //Scan through the list of employees and find the highest acc no.
     	  if (e.getAccountNumber() > highestEmployeeNumber) {
     		  highestEmployeeNumber = e.getAccountNumber();
     	  }
       }
       if (highestEmployeeNumber != 0) {
+    	  //Update the employee class static variable to ensure correct acc number.
     	  Employee tmpEmp = new Employee();
     	  highestEmployeeNumber++;
     	  tmpEmp.nextAccountNumber = highestEmployeeNumber;
